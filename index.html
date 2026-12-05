@@ -408,8 +408,8 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
       <small>Aşağıdaki liste GEÇERLİ (stoplu) kurala göre. Açık ${K.acik || 0} · kapanmış ${K.kapali || 0} kayıt${hepsi.length ? ` · aynı sürede mevduat yaklaşık ${sg(ortMev)}` : ' · henüz sonuç yok'}</small></div>`;
     const KR = K.kurallar || {};
     const krS = (ad, ac) => { const k = KR[ad]; if (!k) return '';
-      return `<div class="row"><span class="l"><b>${ad === 'stoplu' ? 'STOPLU kural' : (ad === 'yeni' ? 'YENİ kural' : 'ESKİ kural')}</b><small>${esc(ac)}</small></span>
-        <span class="r"><small class="mono">açık ${k.acik} · kapanan ${k.kapali}</small><small class="mono">${k.ort_getiri != null ? `ort. ${sg(k.ort_getiri)} · endekse göre ${sg(k.ort_fazla)} · geçen %${k.kazanan}` : 'henüz sonuç yok'}</small></span></div>`; };
+      return `<div class="row" style="grid-template-columns:1fr"><span class="l"><b>${ad === 'stoplu' ? 'STOPLU kural' : (ad === 'yeni' ? 'YENİ kural' : 'ESKİ kural')}</b><small>${esc(ac)}</small></span>
+        <span class="r" style="align-items:flex-start"><small class="mono">açık ${k.acik} · kapanan ${k.kapali}</small><small class="mono">${k.ort_getiri != null ? `ort. ${sg(k.ort_getiri)} · endekse göre ${sg(k.ort_fazla)} · geçen %${k.kazanan}` : 'henüz sonuç yok'}</small></span></div>`; };
     const krB = KR.yeni ? `<div class="ayrac">Çıkış kuralları yan yana</div>` + krS('stoplu', 'GEÇERLİ: yeni kural + zarar stopu (alıştan −%20) + satıştan sonra fiyat %10 yükselirse 120 gün içinde geri gir') + krS('yeni', 'Percentile ≥ 90’da kâr al + takip eden stop (alıştan +%20 sonra zirveden %15) + bilanço bozulursa sat') + krS('eski', 'Percentile ≥ 80’de kâr al + bilanço bozulursa sat') : '';
     const satir = (x, kapali) => {
       const s = M[x.t];
@@ -449,7 +449,7 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
           <span class="t"><b>${esc(h.t)}</b><span class="nm">${esc(s.ad || '')}</span></span>
           <span class="p mono">${nf(r.fiyat)} ₺${get != null ? ` <span class="${get >= 0 ? 'chg-up' : 'chg-down'}">${sg(get)}</span> <small style="color:var(--mute)">alış ${nf(h.fiyat)}${h.tarih ? ' · ' + h.tarih.split('-').reverse().join('.') : ''}</small>` : ''}</span>
           <span class="meter" title="Percentile ${nf(r.percentile, 1)}"><span class="z"></span><span class="m" style="left:calc(${Math.max(0, Math.min(100, r.percentile))}% - 2px)"></span></span>
-          <small style="color:var(--ink2)">${neden.length ? neden.map(esc).join(' · ') : `Tut: kâr al bölgesine (Percentile 90) uzaklık ${nf(Math.max(0, 90 - r.percentile), 0)} puan`}${k.izMetin ? ' · ' + esc(k.izMetin) : (k.iz ? '' : ` · takip eden stop için alış tarihi gerekli: Telegram’a "ekle ${esc(h.t)} ${h.fiyat ? nf(h.fiyat) : 'FİYAT'} GG.AA.YYYY" yazın`)}</small>
+          <small style="color:var(--ink2)">${neden.length ? neden.map(esc).join(' · ') : `Tut: kâr al bölgesine (Percentile 90) uzaklık ${nf(Math.max(0, 90 - r.percentile), 0)} puan`}${k.izMetin ? ' · ' + esc(k.izMetin) : (k.iz ? '' : (h.tarih && h.fiyat ? ` · Takip eden stop ${nf(h.fiyat * 1.2)} ₺ üstünde başlar (alıştan +%20)` : ` · takip eden stop için alış tarihi gerekli: Telegram’a "ekle ${esc(h.t)} ${h.fiyat ? nf(h.fiyat) : 'FİYAT'} GG.AA.YYYY" yazın`))}</small>
         </a>
         <span class="r">
           <span class="${cls}">${k.karar}</span>
