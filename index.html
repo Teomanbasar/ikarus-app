@@ -220,7 +220,7 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
     ['tum', 'Tümü', 'Bütün hisseler, alfabetik. BEKLE: ya ucuz değil ya da çok şart eksik.']
   ];
   TABS.unshift(['elde', 'Eldekiler', 'Elinizdeki hisseleri ekleyin; her akşamki taramayla kontrol edilir (günlük veri). SAT: (1) Kâr al: fiyat son 200 günün en pahalı bölgesine geldi (Percentile ≥ 90; 80–90 arası DİKKAT); (2) Takip eden stop: alıştan %20 yükseldikten sonra zirveden %25 geri gelirse — kazancı korur (alış tarihi gerekir). 2023–2026 portföy testinde bu ikili eski kuraldan (Percentile 80) daha çok kazandırdı ve en kötü düşüşü azalttı; (3) Temel bozuldu: temel puan sırası %60’ın altına düştü ya da kötü bilanço sürprizi geldi. DİKKAT: IKARUS stop çizgisi kırıldı ya da faz motoru 10+ gündür DAĞITIM — testte bu durumlarda satmak ortalama kaybettirdi (sonra toparlandı), o yüzden yalnız uyarı. Kalıcı liste için Telegram botuna "ekle KCHOL 250 17.11.2026" yazın: bulutta saklanır, her cihazda görünür, akşam özetinde de kararı gelir. Buradan eklenenler yalnız bu tarayıcıda kalır.']);
-  TABS.unshift(['firsat', 'Fırsatlar', 'Bilançosu güçlü (temel puanı en üst %20), son bilançosu kötü sürpriz değil, IKARUS’ta ucuz bölgede (Percentile ≤ 20), fiyatı kaçmamış (20 günde endeksten en fazla +%10, 5 günde en fazla +%15) ve hisseye özel çöküş yok. ✓ işareti: faz motoru alım tarafında (normal ve/veya Heikin Ashi mum). Üstte AL (✓ ya da ✓✓, faz motoru alım tarafında), altta İZLE (iyi ve ucuz ama teknik dönmedi). Listeden çıkmak satış sinyali değil. Aldıktan sonra Eldekiler’e ekle: fiyat çok pahalı bölgeye gelince (Percentile ≥ 90) kâr al, alıştan %20 yükseldikten sonra zirveden %25 düşerse sat (takip eden stop), bilanço bozulursa sat; DAĞITIM etiketine bakıp satma (testte kaybettirdi). 2022–2026 simülasyonunda iki ✓ ile alınanlar BIST100’ü işlem başına ortalama ~8 puan geçti (medyan +2, %54’ü geçti); kriz dönemlerinde alınanlar daha da iyi. Garanti değil; tek hisseye değil birkaçına dağıtın.']);
+  TABS.unshift(['firsat', 'Fırsatlar', 'Bilançosu güçlü (temel puanı en üst %20), son bilançosu kötü sürpriz değil, fiyatı pahalı bölgede değil (Percentile < 80; 12 Aralık’tan beri ucuz bölge şartı yok — testte katkısı çıkmadı, kaldırınca 2015–2026 sonucu x60’tan x105’e çıktı), fiyatı kaçmamış (20 günde endeksten en fazla +%10, 5 günde en fazla +%15) ve hisseye özel çöküş yok. ✓ işareti: faz motoru alım tarafında (normal ve/veya Heikin Ashi mum). Üstte AL (✓ ya da ✓✓, faz motoru alım tarafında), altta İZLE (iyi ama teknik dönmedi). Listeden çıkmak satış sinyali değil. Aldıktan sonra Eldekiler’e ekle: fiyat çok pahalı bölgeye gelince (Percentile ≥ 90) kâr al, alıştan %20 yükseldikten sonra zirveden %25 düşerse sat (takip eden stop), bilanço bozulursa sat; DAĞITIM etiketine bakıp satma (testte kaybettirdi). 2022–2026 simülasyonunda iki ✓ ile alınanlar BIST100’ü işlem başına ortalama ~8 puan geçti (medyan +2, %54’ü geçti); kriz dönemlerinde alınanlar daha da iyi. Garanti değil; tek hisseye değil birkaçına dağıtın.']);
   TABS.push(['defter', 'Kayıt defteri', 'Sistemin canlı sınavı. 16 Kasım 2026’dan beri karar kutusunun AL (✓ ya da ✓✓) dediği her hisse, ertesi günün kapanış fiyatından otomatik olarak deftere yazılır; ertesi gün kapanıştan “satılır”. Çıkış için iki kural yan yana izlenir: YENİ (Percentile ≥ 90’da kâr al + takip eden stop: alıştan +%20 sonra zirveden %15; GEÇERLİ kuralda 12 Aralık’tan beri %25) ve ESKİ (Percentile ≥ 80’de kâr al); ikisinde de bilanço bozulursa satılır. Hangisinin daha iyi olduğunu canlı sonuç gösterecek. Geriye dönük düzeltilemez; getiriler temettü/bölünme düzeltmeli fiyatla, %0,2 alış + %0,2 satış maliyeti düşülerek hesaplanır. Her kayıt eşit tutarda sayılır. Gerçek alım değildir, sistemin sanal takibidir.']);
   TABS.push(['geri_alim', 'Geri alım yapanlar', 'Son 30 günde KAP’a “Payların Geri Alınmasına İlişkin Bildirim” yapan şirketler (şirket kendi hissesini borsadan alıyor). Üstte yeni başlayan geri alım dalgaları (son 60 gün). 2021–2026 testinde: yeni geri alım dalgası başlayan şirketler sonraki 6 ayda piyasayı ortalama %12 (ortanca %5,6) geçti, her yıl artıda kaldı; 2023 deprem dönemindeki toplu alımlar daha zayıftı. Fırsatlar’ın AL bölümünde geri alım yapanlar öne alınır (2025–26 testinde 5 hisseyle x1,33 → x1,61). Tek başına al sinyali değil: bilanço ve ucuzluk için karar kutusuna bakın.']);
   const GROUPS = [['firsat', 'Fırsatlar', ['firsat', 'geri_alim']],
@@ -339,7 +339,7 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
     const ayr = (tab === 'firsat' && !st.q) ? (() => {
       const nAl = L.filter(s => (s.faz && ((s.faz.normal || {}).alim || (s.faz.ha || {}).alim))).length;
       return {0: `<div class="ayrac">AL — faz motoru alım tarafında (${nAl})</div>`,
-              [nAl]: `<div class="ayrac">İZLE — iyi ve ucuz, teknik henüz dönmedi (${L.length - nAl})</div>`};
+              [nAl]: `<div class="ayrac">İZLE — iyi, teknik henüz dönmedi (${L.length - nAl})</div>`};
     })() : {};
     $('#list').innerHTML = L.slice(0, 400).map((s, i) => (ayr[i] || '') + (() => {
       const r = s[st.tf];
@@ -484,13 +484,14 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
     const et = (v && v.etiketler) || [];
     const P = r.percentile, o20 = fi.o20_x, o5 = fi.o5;
     const bil = !!v && v.sira >= 0.8 && !et.includes('Kotu bilanco surprizi');
-    const ucuz = P != null && P <= 20;
+    const ucuz = P != null && P <= 20;   // 12 Ara: artik sart degil, yalniz bilgi
+    const pahaliDegil = P != null && P < 80;
     const kacmadi = !(o20 > 10 || o5 > 15);
     const tik = (fn.alim ? 1 : 0) + (fh.alim ? 1 : 0);
     const adim = [
       v && v.nad_karar ? [bil, 'NAD iskontosu', `holding: iskonto ${s.temel.nad ? '%' + nf(-100 * s.temel.nad.iskonto, 0) : '?'}, 3 yıllık geçmişinde yeri %${nf(v.nad_yuzdelik, 0)} (en derin %20 gerekir; konsolide bilanço puanı holdingde çalışmadı)`]
         : [bil, 'Bilanço', v ? `${v.grup === 'finans' ? 'bankalar/sigorta içinde ' : ''}sıra %${nf(100 * v.sira, 0)}${et.includes('Kotu bilanco surprizi') ? ', kötü sürpriz' : ''} (en üst %20 gerekir)` : 'puan yok'],
-      [ucuz, 'Ucuz bölge', `Percentile ${nf(P, 0)} (≤ 20 gerekir)`],
+      [pahaliDegil, 'Pahalı değil', `Percentile ${nf(P, 0)} (< 80 gerekir; 12 Aralık’tan beri ucuz bölge şartı yok)`],
       [kacmadi, 'Fiyat kaçmadı', `ayda endekse göre ${o20 >= 0 ? '+' : ''}${nf(o20, 1)}% (≤ +10), 5 günde ${o5 >= 0 ? '+' : ''}${nf(o5, 1)}%`],
       [tik > 0, 'Faz motoru', `normal ${trLbl(fn.sinyal)} ${fn.gun || ''}g · HA ${trLbl(fh.sinyal)} ${fh.gun || ''}g`]];
     let k, cls, neden, test;
@@ -508,14 +509,12 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
       neden = 'Bilanço iyi ama fiyat son 200 günün pahalı bölgesinde (Percentile ≥ 80). Elindeyse Percentile 90’da kâr al; yeni alım için geri çekilme bekle.'; }
     else if (!kacmadi) { k = 'BEKLE'; cls = 'bekle'; test = 'kacti';
       neden = 'Bilanço iyi ama fiyat kaçtı: son bir ayda endeksten %10’dan fazla ya da 5 günde %15’ten fazla yükseldi. Bilançonun çoğu fiyatlanmış olabilir; sakinleşmesini bekle.'; }
-    else if (!ucuz) { k = 'BEKLE'; cls = 'bekle'; test = 'ucuz';
-      neden = 'Bilanço iyi ama fiyat ucuz bölgede değil (Percentile 20’nin üstünde). Ucuz bölgeye gelirse aday olur.'; }
     else if (tik === 2) { k = 'AL ✓✓'; cls = 'al'; test = 'AL ✓✓';
-      neden = 'Bilanço güçlü, fiyat ucuz bölgede, kaçmamış; faz motoru hem normal hem Heikin Ashi mumda alım tarafında. Sistemin en güçlü durumu.'; }
+      neden = 'Bilanço güçlü, fiyat pahalı bölgede değil, kaçmamış; faz motoru hem normal hem Heikin Ashi mumda alım tarafında. Sistemin en güçlü durumu.'; }
     else if (tik === 1) { k = 'AL ✓'; cls = 'al'; test = 'AL ✓';
-      neden = `Bilanço güçlü, fiyat ucuz bölgede, kaçmamış; faz motoru ${fn.alim ? 'normal mumda' : 'Heikin Ashi mumda'} alım tarafında, ${fn.alim ? 'Heikin Ashi' : 'normal'} henüz dönmedi.`; }
+      neden = `Bilanço güçlü, fiyat pahalı bölgede değil, kaçmamış; faz motoru ${fn.alim ? 'normal mumda' : 'Heikin Ashi mumda'} alım tarafında, ${fn.alim ? 'Heikin Ashi' : 'normal'} henüz dönmedi.`; }
     else { k = 'BEKLE'; cls = 'bekle'; test = 'teknik';
-      neden = 'Hisse iyi ve ucuz ama teknik henüz dönmedi: faz motoru alım tarafında değil. Faz dönünce AL olur; erken almak testte daha kötü sonuç verdi.'; }
+      neden = 'Hisse iyi, fiyatı pahalı değil ama teknik henüz dönmedi: faz motoru alım tarafında değil. Faz dönünce AL olur; erken almak testte daha kötü sonuç verdi.'; }
     const eh = elde().find(x => x.t === s.t);
     const ek = eh ? eldeKarar(s, eh.fiyat) : null;
     const not_ = et.includes('Faaliyet iyi, net kar dustu') ? 'Not: Faaliyet iyi (satış, FAVÖK ve esas faaliyet kârı geçen yılın aynı çeyreğine göre güçlü) ama net kâr düştü; genelde finansman gideri, kur farkı ya da parasal kayıp gibi faaliyet dışı kalemlerden. Geçmişte bu tip hisseler (değer ve kalite de iyiyse) sonraki 2–3 ayda endeksi ortalama 3,4 puan geçti, ama 6 ayda geride kaldı (medyan −5,7). Kısa vadeli düşün, uzun tutma.' : '';
