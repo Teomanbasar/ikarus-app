@@ -491,7 +491,7 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
     const tik = (fn.alim ? 1 : 0) + (fh.alim ? 1 : 0);
     const adim = [
       v && v.nad_karar ? [bil, 'NAD iskontosu', `holding: iskonto ${s.temel.nad ? '%' + nf(-100 * s.temel.nad.iskonto, 0) : '?'}, 3 yıllık geçmişinde yeri %${nf(v.nad_yuzdelik, 0)} (en derin %20 gerekir; konsolide bilanço puanı holdingde çalışmadı)`]
-        : [bil, 'Bilanço', v ? `${v.grup === 'finans' ? 'bankalar/sigorta içinde ' : ''}sıra %${nf(100 * v.sira, 0)}${et.includes('Kotu bilanco surprizi') ? ', kötü sürpriz' : ''} (en üst %20 gerekir)` : 'puan yok'],
+        : [bil, 'Bilanço', v ? `${v.grup === 'finans' ? esc(v.alt_grup || 'bankalar') + ' içinde ' : ''}sıra %${nf(100 * v.sira, 0)}${et.includes('Kotu bilanco surprizi') ? ', kötü sürpriz' : ''} (en üst %20 gerekir)` : 'puan yok'],
       [pahaliDegil, 'Pahalı değil', `Percentile ${nf(P, 0)} (< 80 gerekir; 12 Aralık’tan beri ucuz bölge şartı yok)`],
       [kacmadi, 'Fiyat kaçmadı', `ayda endekse göre ${o20 >= 0 ? '+' : ''}${nf(o20, 1)}% (≤ +10), 5 günde ${o5 >= 0 ? '+' : ''}${nf(o5, 1)}%`],
       [tik > 0, 'Faz motoru', `normal ${trLbl(fn.sinyal)} ${fn.gun || ''}g · HA ${trLbl(fh.sinyal)} ${fh.gun || ''}g`]];
@@ -679,7 +679,7 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
       ${bar('Bilanço ivmesi', v.hareket, '1/3')}
       ${bar('Kalite', v.kalite, '1/3')}
       ${bar('Değerleme', v.deger, '1/3')}
-      <p class="note">Her sayı, bu şirketin bankalar dışındaki BIST şirketleri arasındaki sırası (100 = en iyi). İvme: net kâr sürprizi ${yuz(R.sue_nk)}, esas faaliyet kârı sürprizi ${yuz(R.sue_faal)}, satışların M3’e göre büyümesi ${yuz(R.satis_reel)}, kârlılık (ROE) artışı ${yuz(R.roe_ivme)}. Kalite: F-skoru ${yuz(R.F)}, ROE ${yuz(R.roe)}. Değerleme: kâr/piyasa değeri ${yuz(R.kaz_get)}, PD/DD ucuzluğu ${yuz(R.pddd)}. Sürpriz = bu çeyreğin kârı, geçen yılın aynı çeyreğinin M3 kadar büyütülmüş halinden ne kadar iyi (şirketin kendi oynaklığına göre). 2020–2026 testinde en güçlü işaretler kâr sürprizi ve satış büyümesiydi; iki sürprizin de en kötü %20’de olması ise ucuz ve kaliteli şirketlerde bile kaybettirdi.</p>
+      <p class="note">Her sayı, bu şirketin ${v.grup === 'finans' ? esc(v.alt_grup || 'bankalar') + ' arasındaki' : 'bankalar dışındaki BIST şirketleri arasındaki'} sırası (100 = en iyi).${v.grup === 'finans' ? ' Bankada “satış büyümesi” toplam faaliyet gelirinin enflasyondan arındırılmış yıllık büyümesidir.' : ''} İvme: net kâr sürprizi ${yuz(R.sue_nk)}, esas faaliyet kârı sürprizi ${yuz(R.sue_faal)}, satışların M3’e göre büyümesi ${yuz(R.satis_reel)}, kârlılık (ROE) artışı ${yuz(R.roe_ivme)}. Kalite: F-skoru ${yuz(R.F)}, ROE ${yuz(R.roe)}. Değerleme: kâr/piyasa değeri ${yuz(R.kaz_get)}, PD/DD ucuzluğu ${yuz(R.pddd)}. Sürpriz = bu çeyreğin kârı, geçen yılın aynı çeyreğinin M3 kadar büyütülmüş halinden ne kadar iyi (şirketin kendi oynaklığına göre). 2020–2026 testinde en güçlü işaretler kâr sürprizi ve satış büyümesiydi; iki sürprizin de en kötü %20’de olması ise ucuz ve kaliteli şirketlerde bile kaybettirdi.</p>
     </section>`;
   }
   // 24 Kas (temel/bankalar_sonuc.txt): bankaya ozgu olculer; nim_deg, maliyet/gelir, risk maliyeti, komisyon buyumesi banka puanina girer
