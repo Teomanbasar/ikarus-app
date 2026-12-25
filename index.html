@@ -386,6 +386,7 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
     if (iz && iz.tetik) sat.push(`Takip eden stop: zirve ${nf(iz.tepe)} ₺, stop ${nf(iz.stop)} ₺ altına indi`);
     if (v.sira != null && v.sira < 0.6) sat.push(`Temel bozuldu: temel puan sırası %${nf(100 * v.sira, 0)} (< %60)`);
     if ((v.etiketler || []).includes('Kotu bilanco surprizi')) sat.push('Temel bozuldu: kötü bilanço sürprizi');
+    if ((v.etiketler || []).includes('Eski bilanco')) dikkat.push('Bilanço 200 günden eski; yeni bilançoyu bekle, ek alım yapma');
     if (r.kirdi) dikkat.push('IKARUS stop çizgisi kırıldı');
     const fn = f.normal || {}, fh = f.ha || {};
     if (fn.sinyal === 'DAGITIM' && fn.gun >= 10) dikkat.push(`Faz motoru ${fn.gun} gündür DAĞITIM`);
@@ -484,14 +485,15 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
     const fn = f.normal || {}, fh = f.ha || {};
     const et = (v && v.etiketler) || [];
     const P = r.percentile, o20 = fi.o20_x, o5 = fi.o5;
-    const bil = !!v && v.sira >= 0.8 && !et.includes('Kotu bilanco surprizi');
+    const eskiB = et.includes('Eski bilanco');
+    const bil = !!v && v.sira >= 0.8 && !et.includes('Kotu bilanco surprizi') && !eskiB;
     const ucuz = P != null && P <= 20;   // 12 Ara: artik sart degil, yalniz bilgi
     const pahaliDegil = P != null && P < 80;
     const kacmadi = !(o20 > 10 || o5 > 15);
     const tik = (fn.alim ? 1 : 0) + (fh.alim ? 1 : 0);
     const adim = [
       v && v.nad_karar ? [bil, 'NAD iskontosu', `holding: iskonto ${s.temel.nad ? '%' + nf(-100 * s.temel.nad.iskonto, 0) : '?'}, 3 yıllık geçmişinde yeri %${nf(v.nad_yuzdelik, 0)} (en derin %20 gerekir; konsolide bilanço puanı holdingde çalışmadı)`]
-        : [bil, 'Bilanço', v ? `${v.grup === 'finans' ? esc(v.alt_grup || 'bankalar') + ' içinde ' : ''}sıra %${nf(100 * v.sira, 0)}${et.includes('Kotu bilanco surprizi') ? ', kötü sürpriz' : ''} (en üst %20 gerekir)` : 'puan yok'],
+        : [bil, 'Bilanço', v ? `${v.grup === 'finans' ? esc(v.alt_grup || 'bankalar') + ' içinde ' : ''}sıra %${nf(100 * v.sira, 0)}${et.includes('Kotu bilanco surprizi') ? ', kötü sürpriz' : ''}${eskiB ? ', bilanço 200 günden eski' : ''} (en üst %20 gerekir)` : 'puan yok'],
       [pahaliDegil, 'Pahalı değil', `Percentile ${nf(P, 0)} (< 80 gerekir; 12 Aralık’tan beri ucuz bölge şartı yok)`],
       [kacmadi, 'Fiyat kaçmadı', `ayda endekse göre ${o20 >= 0 ? '+' : ''}${nf(o20, 1)}% (≤ +10), 5 günde ${o5 >= 0 ? '+' : ''}${nf(o5, 1)}%`],
       [tik > 0, 'Faz motoru', `normal ${trLbl(fn.sinyal)} ${fn.gun || ''}g · HA ${trLbl(fh.sinyal)} ${fh.gun || ''}g`]];
@@ -503,6 +505,8 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
       neden += ucuz ? ' IKARUS ucuz bölgede dese de bilanço desteklemiyor; testte bu durum kaybettirdi.' : ''; }
     else if (et.includes('Sert dusus')) { k = 'UZAK DUR'; cls = 'uzak'; test = 'sert';
       neden = 'Hisseye özel sert düşüş: son 20 günde endeksten %25+ fazla düştü ya da taban serisi var. Önce sebebini (haber, KAP) öğren.'; }
+    else if (eskiB) { k = 'BEKLE'; cls = 'bekle'; test = null;
+      neden = 'Son bilanço 200 günden eski. Yeni bilanço gelmeden alım yapılmıyor.'; }
     else if (v.sira < 0.8) { k = 'ORTA'; cls = 'bekle'; test = 'orta';
       neden = v.nad_karar ? `Holding: NAD iskontosu kendi 3 yıllık geçmişine göre derin değil (yeri %${nf(v.nad_yuzdelik, 0)}). Testte yalnız en derin %20 iskontoda belirgin avantaj vardı (6 ayda endekse göre ortalama +20 puan, az gözlem).`
         : `Bilanço orta seviyede (sıra %${nf(100 * v.sira, 0)}). Sistem net değil: testte bu grup belirgin bir avantaj göstermedi.`; }
@@ -530,7 +534,7 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
       <div class="adim">${b.adim.map(([ok, a, d]) => `<div class="${ok ? 'ok' : ''}">${ok ? '✓' : '✗'} <b>${a}</b>${esc(d)}</div>`).join('')}</div>
       ${el}
       ${b.not_ ? `<small style="color:var(--ink)">${esc(b.not_)}</small>` : ''}
-      <small>Testte bu durumdaki hisseler sonraki 3 ayda BIST100'e göre medyan ${KTEST[b.test]}. Garanti değil; birkaç hisseye dağıt.</small>
+      ${b.test ? `<small>Testte bu durumdaki hisseler sonraki 3 ayda BIST100'e göre medyan ${KTEST[b.test]}. Garanti değil; birkaç hisseye dağıt.</small>` : ''}
     </section>`;
   }
   function kutuChip(s) {
@@ -664,7 +668,7 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
   }
 
   const ETK = {'Bilanco ivmesi guclu': ['Bilanço ivmesi güçlü', 'ok'], 'Kotu bilanco surprizi': ['Kötü bilanço sürprizi', 'kotu'],
-               'Zarardan kara dondu': ['Zarardan kâra döndü', 'ok'], 'Kaliteli bilanco': ['Kaliteli bilanço', 'ok'], 'Hizli yukseldi': ['Hızlı yükseldi (fiyatlanmış olabilir)', 'kotu'], 'Sert dusus': ['Hisseye özel sert düşüş', 'kotu'], 'Zayif bilanco': ['Zayıf bilanço', 'kotu']};
+               'Zarardan kara dondu': ['Zarardan kâra döndü', 'ok'], 'Kaliteli bilanco': ['Kaliteli bilanço', 'ok'], 'Hizli yukseldi': ['Hızlı yükseldi (fiyatlanmış olabilir)', 'kotu'], 'Sert dusus': ['Hisseye özel sert düşüş', 'kotu'], 'Zayif bilanco': ['Zayıf bilanço', 'kotu'], 'Eski bilanco': ['Bilanço 200 günden eski', 'kotu']};
   function v3Card(k) {
     const v = k.v3;
     if (!v || v.toplam == null) return '';
