@@ -223,11 +223,13 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
   TABS.unshift(['firsat', 'Fırsatlar', 'Bilançosu güçlü (temel puanı en üst %20; bankalar kendi türü içinde sıralanır), son bilançosu kötü sürpriz değil, fiyatı pahalı bölgede değil (Percentile < 80), fiyatı kaçmamış (20 günde endeksten en fazla +%10, 5 günde en fazla +%15) ve hisseye özel çöküş yok. ✓ işareti: faz motoru alım tarafında (normal ve/veya Heikin Ashi mum). Faz motorunun ucuzluk eşiği BIST100 200 günlük ortalamasının üstündeyken 50, altındayken 35. Üstte AL (✓ ya da ✓✓), altta İZLE (iyi ama teknik dönmedi). 💧 Sığ etiketli hisseler (günlük işlem tutarı eşiğin altında, bugün ~5 mn TL) grubunun en altındadır; testte bu hisseler alınmadı. Listeden çıkmak satış sinyali değil. Aldıktan sonra Eldekiler’e ekle. Satış: Percentile ≥ 90 olunca kâr al; alıştan %20 yükseldikten sonra zirveden %25 düşerse sat (takip eden stop); alıştan %20 düşerse sat (zarar stopu; yerini 120 güne kadar boş tut, fiyat satışın %10 üstüne çıkarsa geri al); bilanço bozulursa sat. DAĞITIM etiketine ya da süreye bakıp satma: testte kaybettirdi. Testte (2015–2026, 5 hisse, alım-satım maliyeti dahil) sonuç birkaç büyük kazanana bağlı. Garanti değil; tek hisseye değil birkaçına dağıtın.']);
   TABS.push(['defter', 'Kayıt defteri', 'Sistemin canlı sınavı. 16 Kasım 2026’dan beri karar kutusunun AL (✓ ya da ✓✓) dediği her hisse, ertesi günün kapanış fiyatından otomatik olarak deftere yazılır; ertesi gün kapanıştan “satılır”. Çıkış için üç kural yan yana izlenir: GEÇERLİ (Percentile ≥ 90’da kâr al + takip eden stop: alıştan +%20 sonra zirveden %25 + zarar stopu −%20 ve geri giriş), YENİ (aynı, ama takip eden stop %15 ve zarar stopu yok) ve ESKİ (Percentile ≥ 80’de kâr al); hepsinde bilanço bozulursa satılır. Hangisinin daha iyi olduğunu canlı sonuç gösterecek. Geriye dönük düzeltilemez; getiriler temettü/bölünme düzeltmeli fiyatla, %0,2 alış + %0,2 satış maliyeti düşülerek hesaplanır. Her kayıt eşit tutarda sayılır. Gerçek alım değildir, sistemin sanal takibidir.']);
   TABS.push(['geri_alim', 'Geri alım yapanlar', 'Son 30 günde KAP’a “Payların Geri Alınmasına İlişkin Bildirim” yapan şirketler (şirket kendi hissesini borsadan alıyor). Üstte yeni başlayan geri alım dalgaları (son 60 gün). 2021–2026 testinde: yeni geri alım dalgası başlayan şirketler sonraki 6 ayda piyasayı ortalama %12 (ortanca %5,6) geçti, her yıl artıda kaldı; 2023 deprem dönemindeki toplu alımlar daha zayıftı. Fırsatlar’ın AL bölümünde geri alım yapanlar öne alınır (2025–26 testinde 5 hisseyle x1,33 → x1,61). Tek başına al sinyali değil: bilanço ve ucuzluk için karar kutusuna bakın.']);
-  const GROUPS = [['firsat', 'Fırsatlar', ['firsat', 'geri_alim']],
+  TABS.push(['yp', 'Yeni puan', 'Bilançosu yeni iyileşen ve fiyatı son bir yılın zirvesine yakın hisseler. Teknik AL aranmaz: giriş gününü kendi analizinle seçebilirsin. Sıra haftada bir yenilenir. AL: sıra en iyi %10’da, son 5 günde en fazla +%15, son 20 günde endekse göre −%25’ten iyi. SAT: sıra en iyi %30’un dışına çıkınca (< %70), alıştan %20 yükseldikten sonra zirveden %25 düşünce ya da alıştan %20 düşünce. Kâr al yok. Bankalar bu listede yok. Aldığını Eldekiler’e eklerken “Yeni puan listesinden aldım”ı işaretle. 2021–2026 testinde 5 hisseyle ortanca x18,6 (eski kural x9,4; BIST100 x7,2), maliyetler dahil. Kötü şansla sonuç x9,6’nın altında kalabilir ve yolda yaklaşık −%40 düşüş görülür. Geçmiş sonuç gelecek garantisi değildir.']);
+  const GROUPS = [['yp', 'Yeni puan', ['yp']],
+                  ['firsat', 'Fırsatlar', ['firsat', 'geri_alim']],
                   ['teknik', 'Teknik', ['ALINABILIR', 'TOPLANIYOR', 'YAKIN', 'DAGITIM', 'yeni', 'ucuz', 'pahali', 'stop', 'tum']],
                   ['elde', 'Eldekiler', ['elde']],
                   ['temel', 'Temel sıra', ['temel']],
-                  ['defter', 'Kayıt defteri', ['defter']]];
+                  ['defter', 'Defter', ['defter']]];
   const grpOf = (tab) => (GROUPS.find(g => g[2].includes(tab)) || GROUPS[0])[0];
   const SIGDESC = Object.fromEntries(TABS.filter(t => ['ALINABILIR', 'TOPLANIYOR', 'YAKIN', 'DAGITIM'].includes(t[0])).map(t => [t[0], t[2]]));
   SIGDESC.BEKLE = 'Ya ucuz değil ya da 3+ şart eksik; ya da fiyat önceki Stop’un %3,5’ten fazla altında (stop kırıldı). Bekle.';
@@ -283,6 +285,7 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
     if (tab === 'tum') ts = stocks().map(s => s.t).sort();
     else if (SIGDESC[tab]) ts = (LL.sinyal || []).filter(t => sig(t) === tab);
     else if (tab === 'elde') ts = elde().map(x => x.t);
+    else if (tab === 'yp') ts = ((st.data.yeni_puan || {}).liste) || [];
     else if (tab === 'defter') ts = (((st.data.defter || {}).liste_acik) || []).map(x => x.t);
     else if (tab === 'yeni') ts = (LL.yeni || []).filter(t => ALIM.includes(sig(t)));
     else if (tab === 'ucuz') ts = (LL.ucuz || []).filter(t => M[t] && M[t][st.tf]).sort((a, b) => (M[b][st.tf].toplam || 0) - (M[a][st.tf].toplam || 0));
@@ -300,6 +303,7 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
     const v = s && s.temel && s.temel.v3;
     if (tab === 'geri_alim' && s && s.geri_alim) return `${s.geri_alim.n30} bildirim/30g · başlangıç ${s.geri_alim.dalga_bas.slice(8, 10)}.${s.geri_alim.dalga_bas.slice(5, 7)}`;
     if ((tab === 'temel' || tab === 'firsat') && v) return 'Temel ' + nf(100 * v.toplam, 0) + (v.etiketler && v.etiketler.includes('Kotu bilanco surprizi') ? ' · ⚠' : '');
+    if (tab === 'yp' && s && s.yp) return `Sıra %${nf(100 * s.yp.sira, 0)} · zirvenin %${nf(100 * (1 - s.yp.zirve), 0)} altında`;
     if (tab === 'ucuz') return 'Pct ' + nf(r.percentile, 1) + ' · Toplam ' + nf(r.toplam, 1);
     if (tab === 'pahali') return 'Pct ' + nf(r.percentile, 1);
     if (tab === 'stop') return "Stop'a " + nf(r.d_stop, 1) + '%';
@@ -357,8 +361,8 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
           ${s.temel && s.temel.v3 && (s.temel.v3.etiketler || []).includes('Hizli yukseldi') ? '<span class="warnb" title="Son 5 günde %15+ ya da 20 günde endeksten %30+ yükseldi">⚡ Hızlı</span>' : ''}
           ${s.temel && s.temel.v3 && (s.temel.v3.etiketler || []).includes('Sert dusus') ? '<span class="warnb" title="Son 20 günde endeksten %25+ fazla düştü ya da taban serisi (piyasa geneli değil)">▼ Sert düşüş</span>' : ''}
           ${s.likidite && s.likidite.likit === false ? `<span class="warnb" title="Sığ: son 20 gün ortalama işlem ${nf(s.likidite.ort20_tl / 1e6, 1)} mn TL, eşik ${nf(s.likidite.esik_tl / 1e6, 1)} mn TL. Testte bu hisseler alınmadı (alım-satım farkı ve fiyat etkisi yüksek); Fırsatlar'da grubunun en altında.">💧 Sığ</span>` : ''}
-          ${tab === 'firsat' && !st.q ? fazBadge(s) : kutuChip(s)}
-          ${tab === 'firsat' && !st.q ? `<small style="color:var(--mute)" title="IKARUS günlük sinyali (tek başına karar vermiyor)">günlük: ${esc(trLbl(r.sinyal))}</small>` : `<span class="badge b-${esc(r.sinyal)}">${esc(trLbl(r.sinyal))}</span>`}
+          ${tab === 'yp' && !st.q ? ypChip(s) : (tab === 'firsat' && !st.q ? fazBadge(s) : kutuChip(s))}
+          ${tab === 'yp' && !st.q ? '' : tab === 'firsat' && !st.q ? `<small style="color:var(--mute)" title="IKARUS günlük sinyali (tek başına karar vermiyor)">günlük: ${esc(trLbl(r.sinyal))}</small>` : `<span class="badge b-${esc(r.sinyal)}">${esc(trLbl(r.sinyal))}</span>`}
           <small class="mono">${esc(rightText(r, tab, s))}</small>
         </span></a>`;
     })()).join('');
@@ -371,12 +375,22 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
     const bt = new Set(B.map(x => x.t));
     return B.concat(eldeYerel().filter(x => !bt.has(x.t)));
   }
-  function eldeKaydet(L) { try { localStorage.setItem('ik_elde', JSON.stringify(L.filter(x => !x.bulut).map(({t, fiyat, tarih}) => ({t, fiyat, tarih})))); } catch (e) {} }
+  function eldeKaydet(L) { try { localStorage.setItem('ik_elde', JSON.stringify(L.filter(x => !x.bulut).map(({t, fiyat, tarih, kural}) => ({t, fiyat, tarih, kural})))); } catch (e) {} }
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
   const sg2 = (x) => (x >= 0 ? '+' : '−') + nf(Math.abs(x), 0) + '%';
-  function eldeKarar(s, alis) {
+  function eldeKarar(s, alis, kural) {
     const r = s.D || {}, v = (s.temel && s.temel.v3) || {}, f = s.faz || {};
     const sat = [], dikkat = [];
+    if (kural === 'yeni') {   // 28 Ara: yeni puan listesinden alinan hisse (elde.karar_yeni ile ayni)
+      const y = s.yp || {}, z = ((st.data && st.data.elde_iz) || {})[s.t];
+      if (alis && r.fiyat && r.fiyat <= alis * 0.8) sat.push(`Zarar stopu: alıştan ${sg2(100 * (r.fiyat / alis - 1))} (sınır −%20)`);
+      else if (alis && r.fiyat && r.fiyat <= alis * 0.85) dikkat.push(`Zarar stopuna yakın: alıştan ${sg2(100 * (r.fiyat / alis - 1))}; stop ${nf(alis * 0.8)} ₺`);
+      if (z && z.tetik) sat.push(`Takip eden stop: zirve ${nf(z.tepe)} ₺, stop ${nf(z.stop)} ₺ altına indi`);
+      if (y.sira == null) sat.push('Yeni puan sırası yok (bilanço eski ya da hisse sığ)');
+      else if (y.sira < 0.7) sat.push(`Yeni puan sırası %${nf(100 * y.sira, 0)} (< %70)`);
+      const m = z && !z.tetik ? (z.aktif ? `Takip eden stop ${nf(z.stop)} ₺ (zirve ${nf(z.tepe)} ₺’den %25 aşağı)` : `Takip eden stop ${nf(z.aktiflesme)} ₺ üstünde başlar (alıştan +%20)`) : null;
+      return {sat, dikkat, iz: z, izMetin: m, karar: sat.length ? 'SAT' : (dikkat.length ? 'DİKKAT' : 'TUT'), yeni: true};
+    }
     // 24 Kas (temel/stop2_sonuc.txt): zarar stopu %20 + yeri 120 gun nakitte tut + satis fiyatinin %10 ustunde geri gir
     if (alis && r.fiyat && r.fiyat <= alis * 0.8) sat.push(`Zarar stopu: alıştan ${sg2(100 * (r.fiyat / alis - 1))} (sınır −%20). Sat; yerini 120 güne kadar nakitte tut, başka hisse alma. Fiyat ${nf(r.fiyat * 1.1)} ₺ üstüne çıkarsa geri al. Telegram: "stop ${s.t} ${nf(r.fiyat)}"`);
     else if (alis && r.fiyat && r.fiyat <= alis * 0.85) dikkat.push(`Zarar stopuna yakın: alıştan ${sg2(100 * (r.fiyat / alis - 1))}; stop ${nf(alis * 0.8)} ₺`);
@@ -436,13 +450,14 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
         <input id="eF" placeholder="Alış fiyatı (isteğe bağlı)" inputmode="decimal">
         <input id="eD" type="date" title="Alış tarihi (isteğe bağlı)">
         <button type="submit">Ekle</button>
-        <small style="grid-column:1/-1;color:var(--ink2)">Buradan eklenenler yalnız bu cihazda kalır ve tarayıcı silebilir. Kalıcı ve her cihazda görünmesi için Telegram botuna yazın: <b class="mono">ekle KCHOL 250 17.11.2026</b> (tarih takip eden stop için gerekli) · <b class="mono">cikar KCHOL</b> · zarar stopuyla sattıysanız <b class="mono">stop KCHOL 170</b> (geri giriş takibi) · <b class="mono">eldekiler</b> (☁ işaretliler buluttan gelir).</small></form>`;
+        <label style="grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:13px"><input id="eY" type="checkbox" style="flex:0 0 auto;width:18px;height:18px;padding:0;margin:0"> Yeni puan listesinden aldım (satış yeni kurala göre izlensin)</label>
+        <small style="grid-column:1/-1;color:var(--ink2)">Buradan eklenenler yalnız bu cihazda kalır ve tarayıcı silebilir. Kalıcı ve her cihazda görünmesi için Telegram botuna yazın: <b class="mono">ekle KCHOL 250 17.11.2026</b> (tarih takip eden stop için gerekli; yeni puan listesinden aldıysanız sonuna <b class="mono">yeni</b> ekleyin) · <b class="mono">cikar KCHOL</b> · zarar stopuyla sattıysanız <b class="mono">stop KCHOL 170</b> (geri giriş takibi) · <b class="mono">eldekiler</b> (☁ işaretliler buluttan gelir).</small></form>`;
     const sg = (x) => (x >= 0 ? '+' : '−') + nf(Math.abs(x)) + '%';
     const kart = (h, i) => {
       const s = M[h.t];
       const silB = h.bulut ? `<small title="Telegram'a 'cikar ${esc(h.t)}' yazın">☁ bulut</small>` : `<button class="sil" data-sil="${i}" title="Listeden çıkar">Çıkar</button>`;
       if (!s || !s.D) return `<div class="row"><span class="l"><b>${esc(h.t)}</b><small>Taramada bulunamadı</small></span><span class="r">${silB}</span></div>`;
-      const r = s.D, k = eldeKarar(s, h.fiyat), v = (s.temel && s.temel.v3) || {};
+      const r = s.D, k = eldeKarar(s, h.fiyat, h.kural), v = (s.temel && s.temel.v3) || {};
       const get = h.fiyat ? 100 * (r.fiyat / h.fiyat - 1) : null;
       const cls = k.karar === 'SAT' ? 'warnb' : (k.karar === 'DİKKAT' ? 'fazb bir' : 'fazb iki');
       const neden = k.sat.concat(k.dikkat.map(x => 'Uyarı: ' + x));
@@ -451,11 +466,11 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
           <span class="t"><b>${esc(h.t)}</b><span class="nm">${esc(s.ad || '')}</span></span>
           <span class="p mono">${nf(r.fiyat)} ₺${get != null ? ` <span class="${get >= 0 ? 'chg-up' : 'chg-down'}">${sg(get)}</span> <small style="color:var(--mute)">alış ${nf(h.fiyat)}${h.tarih ? ' · ' + h.tarih.split('-').reverse().join('.') : ''}</small>` : ''}</span>
           <span class="meter" title="Percentile ${nf(r.percentile, 1)}"><span class="z"></span><span class="m" style="left:calc(${Math.max(0, Math.min(100, r.percentile))}% - 2px)"></span></span>
-          <small style="color:var(--ink2)">${neden.length ? neden.map(esc).join(' · ') : `Tut: kâr al bölgesine (Percentile 90) uzaklık ${nf(Math.max(0, 90 - r.percentile), 0)} puan`}${k.izMetin ? ' · ' + esc(k.izMetin) : (k.iz ? '' : (h.tarih && h.fiyat ? ` · Takip eden stop ${nf(h.fiyat * 1.2)} ₺ üstünde başlar (alıştan +%20)` : ` · takip eden stop için alış tarihi gerekli: Telegram’a "ekle ${esc(h.t)} ${h.fiyat ? nf(h.fiyat) : 'FİYAT'} GG.AA.YYYY" yazın`))}</small>
+          <small style="color:var(--ink2)">${neden.length ? neden.map(esc).join(' · ') : (k.yeni ? `Tut: yeni puan sırası %${nf(100 * s.yp.sira, 0)} (satış sınırı %70)` : `Tut: kâr al bölgesine (Percentile 90) uzaklık ${nf(Math.max(0, 90 - r.percentile), 0)} puan`)}${k.izMetin ? ' · ' + esc(k.izMetin) : (k.iz ? '' : (h.tarih && h.fiyat ? ` · Takip eden stop ${nf(h.fiyat * 1.2)} ₺ üstünde başlar (alıştan +%20)` : ` · takip eden stop için alış tarihi gerekli: Telegram’a "ekle ${esc(h.t)} ${h.fiyat ? nf(h.fiyat) : 'FİYAT'} GG.AA.YYYY" yazın`))}</small>
         </a>
         <span class="r">
           <span class="${cls}">${k.karar}</span>
-          <small class="mono">Temel ${v.toplam != null ? nf(100 * v.toplam, 0) : '–'} · P ${nf(r.percentile, 0)}</small>
+          <small class="mono">${k.yeni ? `Yeni puan${s.yp ? ' %' + nf(100 * s.yp.sira, 0) : ''}` : `Temel ${v.toplam != null ? nf(100 * v.toplam, 0) : '–'} · P ${nf(r.percentile, 0)}`}</small>
           ${silB}
         </span></div>`;
     };
@@ -468,7 +483,7 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
       if (!t) return;
       const f = parseFloat(($('#eF').value || '').replace(',', '.'));
       const L2 = eldeYerel().filter(x => x.t !== t);
-      L2.push({t, fiyat: isFinite(f) && f > 0 ? f : null, tarih: $('#eD').value || null});
+      L2.push({t, fiyat: isFinite(f) && f > 0 ? f : null, tarih: $('#eD').value || null, ...($('#eY').checked ? {kural: 'yeni'} : {})});
       eldeKaydet(L2); renderTabs(); renderElde();
     });
     $('#list').querySelectorAll('[data-sil]').forEach(b => b.addEventListener('click', (e) => {
@@ -521,13 +536,13 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
     else { k = 'BEKLE'; cls = 'bekle'; test = 'teknik';
       neden = 'Hisse iyi, fiyatı pahalı değil ama teknik henüz dönmedi: faz motoru alım tarafında değil. Faz dönünce AL olur; erken almak testte daha kötü sonuç verdi.'; }
     const eh = elde().find(x => x.t === s.t);
-    const ek = eh ? eldeKarar(s, eh.fiyat) : null;
+    const ek = eh ? eldeKarar(s, eh.fiyat, eh.kural) : null;
     const not_ = et.includes('Faaliyet iyi, net kar dustu') ? 'Not: Faaliyet iyi (satış, FAVÖK ve esas faaliyet kârı geçen yılın aynı çeyreğine göre güçlü) ama net kâr düştü; genelde finansman gideri, kur farkı ya da parasal kayıp gibi faaliyet dışı kalemlerden. Geçmişte bu tip hisseler (değer ve kalite de iyiyse) sonraki 2–3 ayda endeksi ortalama 3,4 puan geçti, ama 6 ayda geride kaldı (medyan −5,7). Kısa vadeli düşün, uzun tutma.' : '';
     return {k, cls, neden, test, adim, ek, eh, not_};
   }
   function kutuHtml(s) {
     const b = kutu(s);
-    const el = b.ek ? `<small><b>Elinde:</b> ${b.ek.karar}${b.ek.sat.concat(b.ek.dikkat).length ? ' — ' + b.ek.sat.concat(b.ek.dikkat).map(esc).join(' · ') : ' — Percentile 90’a ya da takip eden stoba kadar tut; bilanço bozulursa sat.'}${b.ek.izMetin ? ' · ' + esc(b.ek.izMetin) : ''}</small>` : '';
+    const el = b.ek ? `<small><b>Elinde:</b> ${b.ek.karar}${b.ek.sat.concat(b.ek.dikkat).length ? ' — ' + b.ek.sat.concat(b.ek.dikkat).map(esc).join(' · ') : (b.ek.yeni ? ' — Yeni puan sırası %70’in altına inene ya da stop çalışana kadar tut.' : ' — Percentile 90’a ya da takip eden stoba kadar tut; bilanço bozulursa sat.')}${b.ek.izMetin ? ' · ' + esc(b.ek.izMetin) : ''}</small>` : '';
     return `<section class="kutu ${b.cls}" aria-label="Karar">
       <div class="kb"><span class="kk">${esc(b.k)}</span><small>Bugünkü karar · günlük veri</small></div>
       <small style="color:var(--ink)">${esc(b.neden)}</small>
@@ -542,6 +557,22 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
     const b = kutu(s);
     const c = b.ek && b.ek.karar === 'SAT' ? 'sat' : (b.cls === 'al' ? 'al' : (b.cls === 'sat' ? 'sat' : ''));
     return `<span class="kchip ${c}">${esc(b.ek ? 'Elde: ' + b.ek.karar : b.k)}</span>`;
+  }
+
+  // 28 Ara 2026: yeni puan (ikarus/yeni_puan.py). Al: sira >= %90; sat: < %70
+  function ypGun(s) { const g = s.yp && s.yp.giris, b = (st.data.yeni_puan || {}).gun && s.D && s.D.tarih; return g && b ? Math.max(0, Math.round((new Date(b) - new Date(g)) / 864e5)) : null; }
+  function ypChip(s) {
+    const eh = elde().find(x => x.t === s.t), g = ypGun(s);
+    if (eh) return `<span class="kchip">Elde</span>`;
+    return `<span class="kchip al">${g ? g + ' gündür listede' : 'Listeye yeni girdi'}</span>`;
+  }
+  function ypCard(s) {
+    const y = s.yp; if (!y) return '';
+    const NE = {sig: 'günlük işlemi az', hizli: 'son 5 günde %15’ten fazla yükseldi; sakinleşmesini bekle', dusus: 'son 20 günde endeksten %25’ten fazla düştü'};
+    const d = y.al ? ['AL listesinde', 'Yeni kurala göre alınabilir. Giriş gününü kendi teknik analizinle seçebilirsin; testte 10 işlem gününe kadar beklemek sonucu bozmadı.']
+      : y.sira >= 0.9 ? ['BEKLE', `Puanı yeterli ama ${NE[y.neden] || 'alış şartı eksik'}.`]
+      : y.sira >= 0.7 ? ['TUT bölgesi', 'Yeni alım için yetmiyor (%90 gerekir); elinde varsa tutulur.'] : ['LİSTE DIŞI', 'Yeni kurala göre alınmaz; bu listeden aldıysan sat.'];
+    return `<div class="card" style="margin:0 0 12px"><b>Yeni puan: %${nf(100 * y.sira, 0)} · ${d[0]}</b><br><small>${d[1]} Bilançoda iyileşme %${nf(100 * y.iyi, 0)} · son 1 yılın zirvesinin %${nf(100 * (1 - y.zirve), 0)} altında · sıra ${esc(y.gun.split('-').reverse().join('.'))} tarihli, haftada bir yenilenir. Yukarıdaki karar kutusu eski kurala göredir; ikisi ayrı çalışır.</small></div>`;
   }
 
   function fazBadge(s) {
@@ -579,6 +610,7 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
         <span class="badge b-${esc(r.sinyal)}" style="font-size:12px;padding:5px 11px">${esc(trLbl(r.sinyal))}</span>
       </div>
       ${kutuHtml(s)}
+      ${ypCard(s)}
       ${s.geri_alim && s.geri_alim.aktif ? `<div class="card"><b>🔁 Şirket kendi hissesini geri alıyor</b><br><small>Son 30 günde ${s.geri_alim.n30} geri alım bildirimi; bu dalga ${esc(s.geri_alim.dalga_bas)} tarihinde başladı, son bildirim ${esc(s.geri_alim.son)}. 2021–2026 testinde yeni geri alım dalgası sonrası 6 ayda piyasa ortalama %12 (ortanca %5,6) geçildi. Tek başına al sinyali değildir.</small></div>` : ''}
       <p class="hint desc" style="margin:0 0 12px"><b>IKARUS günlük sinyali: ${esc(trLbl(r.sinyal))}.</b> ${esc(SIGDESC[r.sinyal] || '')} Bu sinyal tek başına karar vermiyor (her gün değişebiliyor); kararı yukarıdaki kutu, IKARUS'un faz motoru ve değer bandıyla veriyor.</p>
       <div class="grid">
